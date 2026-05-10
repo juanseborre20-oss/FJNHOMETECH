@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FJN HomeTech – Domótica Inteligente para tu Hogar</title>
+<meta name="description" content="Cerraduras, interruptores y sensores inteligentes. Automatiza tu hogar con FJN HomeTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─── CSS VARIABLES ─────────────────────────────────────────── */
+  :root {
+    --sky-50:  #f0f9ff;
+    --sky-100: #e0f2fe;
+    --sky-200: #bae6fd;
+    --sky-300: #7dd3fc;
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+    --blue-50:  #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-400: #60a5fa;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --slate-50:  #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-900: #0f172a;
+    --white: #ffffff;
+    --accent: #38bdf8;
+    --accent-dark: #0ea5e9;
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 1.25rem;
+    --shadow-soft: 0 4px 32px rgba(56,189,248,.13);
+    --shadow-card: 0 2px 20px rgba(14,165,233,.10);
+  }
+
+  /* ─── RESET ─────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--slate-700); overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ─── UTILITY ────────────────────────────────────────────────── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+  .section-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sky-500);
+    background: var(--sky-100);
+    border-radius: 99px;
+    padding: .3rem .85rem;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: var(--slate-900);
+    line-height: 1.2;
+    margin-bottom: .75rem;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--slate-600);
+    max-width: 560px;
+    line-height: 1.65;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: linear-gradient(135deg, var(--sky-400), var(--blue-600));
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .85rem 2rem;
+    border-radius: 99px;
+    border: none;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(56,189,248,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(56,189,248,.45); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: transparent;
+    color: var(--sky-500);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .8rem 1.75rem;
+    border-radius: 99px;
+    border: 2px solid var(--sky-300);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--sky-50); border-color: var(--sky-500); }
+  .badge {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: .2rem .6rem;
+    border-radius: 6px;
+    background: var(--blue-100);
+    color: var(--blue-600);
+  }
+  .badge.new { background: #d1fae5; color: #059669; }
+  .badge.hot { background: #fee2e2; color: #dc2626; }
+
+  /* ─── NAV ────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--sky-100);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(14,165,233,.10); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--slate-900);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sky-400); display: inline-block; }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .nav-links a {
+    font-family: var(--font-display);
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--slate-600);
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--sky-400);
+    transform: scaleX(0); transition: transform .2s;
+    border-radius: 2px;
+  }
+  .nav-links a:hover { color: var(--sky-500); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-actions { display: flex; align-items: center; gap: .75rem; }
+  .cart-btn {
+    position: relative;
+    background: var(--sky-50);
+    border: 1.5px solid var(--sky-200);
+    border-radius: 99px;
+    padding: .45rem .9rem;
+    display: flex; align-items: center; gap: .4rem;
+    font-family: var(--font-display); font-size: .85rem; font-weight: 600;
+    color: var(--sky-600);
+    cursor: pointer; transition: all .2s;
+  }
+  .cart-btn:hover { background: var(--sky-100); }
+  .cart-count {
+    position: absolute; top: -6px; right: -6px;
+    background: var(--blue-600); color: #fff;
+    font-size: .65rem; font-weight: 700;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: .5rem; }
+  .hamburger span { width: 24px; height: 2px; background: var(--slate-700); border-radius: 2px; transition: all .3s; }
+
+  /* ─── HERO ───────────────────────────────────────────────────── */
+  #home {
+    min-height: 100vh;
+    padding-top: 68px;
+    background: linear-gradient(160deg, var(--sky-50) 0%, var(--white) 55%, var(--blue-50) 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .45;
+    pointer-events: none;
+  }
+  .blob-1 { width: 520px; height: 520px; background: var(--sky-200); top: -120px; right: -100px; animation: blobFloat 8s ease-in-out infinite; }
+  .blob-2 { width: 340px; height: 340px; background: var(--blue-200); bottom: 40px; left: -60px; animation: blobFloat 10s ease-in-out infinite reverse; }
+  @keyframes blobFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-28px) scale(1.04)} }
+
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 4rem 0 3rem; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--sky-100); border: 1px solid var(--sky-200);
+    border-radius: 99px; padding: .3rem .9rem;
+    font-family: var(--font-display); font-size: .78rem; font-weight: 600; color: var(--sky-600);
+    margin-bottom: 1.25rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sky-400); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.6; transform:scale(.8)} }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--slate-900);
+    margin-bottom: 1.25rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-title span { color: var(--sky-500); }
+  .hero-desc {
+    font-size: 1.08rem;
+    color: var(--slate-600);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2rem;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--sky-500);
+  }
+  .hero-stat-label { font-size: .78rem; color: var(--slate-500); }
+
+  /* Hero visual */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+    animation: fadeUp .8s .15s ease both;
+  }
+  .hero-device-card {
+    background: var(--white);
+    border-radius: 2rem;
+    box-shadow: 0 20px 80px rgba(56,189,248,.2), 0 2px 12px rgba(0,0,0,.06);
+    padding: 2.5rem;
+    width: 100%; max-width: 420px;
+    position: relative;
+    border: 1px solid var(--sky-100);
+  }
+  .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .device-tile {
+    background: linear-gradient(135deg, var(--sky-50), var(--blue-50));
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sky-100);
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .device-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+  .device-tile.active { background: linear-gradient(135deg, var(--sky-400), var(--blue-600)); border-color: transparent; }
+  .device-tile.active .device-tile-label { color: rgba(255,255,255,.85); }
+  .device-tile.active .device-tile-title { color: #fff; }
+  .device-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+  .device-tile-title { font-family: var(--font-display); font-size: .85rem; font-weight: 600; color: var(--slate-800); }
+  .device-tile-label { font-size: .72rem; color: var(--slate-500); }
+  .device-status-bar {
+    background: var(--sky-50); border-radius: 1rem; padding: .85rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--sky-100);
+  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: .5rem; animation: pulse 1.5s infinite; }
+  .status-text { font-family: var(--font-display); font-size: .8rem; font-weight: 600; color: var(--slate-700); }
+  .toggle-switch {
+    width: 40px; height: 22px; background: var(--sky-400); border-radius: 99px;
+    position: relative; cursor: pointer; transition: background .2s;
+  }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    transition: transform .2s;
+  }
+  .toggle-switch.off { background: var(--slate-200); }
+  .toggle-switch.off::after { transform: translateX(0); }
+  .toggle-switch.on::after { transform: translateX(18px); }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+
+  /* ─── BENEFITS BAR ───────────────────────────────────────────── */
+  .benefits-bar {
+    background: linear-gradient(135deg, var(--sky-400), var(--blue-600));
+    padding: 1.5rem 0;
+  }
+  .benefits-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+  .benefit-item {
+    display: flex; align-items: center; gap: .6rem;
+    font-family: var(--font-display); font-size: .88rem; font-weight: 600; color: #fff;
+  }
+  .benefit-icon { font-size: 1.2rem; }
+
+  /* ─── PRODUCTS ───────────────────────────────────────────────── */
+  #productos { padding: 6rem 0; background: var(--white); }
+  .products-header { text-align: center; margin-bottom: 3.5rem; }
+  .products-header .section-sub { margin: 0 auto; }
+
+  /* Category filter */
+  .cat-filters {
+    display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .cat-btn {
+    font-family: var(--font-display); font-size: .85rem; font-weight: 600;
+    padding: .5rem 1.25rem; border-radius: 99px;
+    border: 1.5px solid var(--sky-200); background: transparent;
+    color: var(--slate-600); cursor: pointer; transition: all .2s;
+  }
+  .cat-btn.active, .cat-btn:hover { background: var(--sky-400); border-color: var(--sky-400); color: #fff; }
+
+  /* Product grid */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.75rem; }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--sky-100);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); }
+  .product-img-wrap {
+    background: linear-gradient(135deg, var(--sky-50), var(--blue-50));
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+  .product-badges { position: absolute; top: .85rem; left: .85rem; display: flex; gap: .35rem; }
+  .product-body { padding: 1.5rem; }
+  .product-category { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--sky-500); margin-bottom: .35rem; }
+  .product-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--slate-900); margin-bottom: .4rem; }
+  .product-desc { font-size: .87rem; color: var(--slate-500); line-height: 1.55; margin-bottom: 1rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--slate-900); }
+  .product-price span { font-size: .8rem; font-weight: 400; color: var(--slate-400); }
+  .add-cart-btn {
+    background: linear-gradient(135deg, var(--sky-400), var(--blue-600));
+    color: #fff; border: none; border-radius: 99px;
+    padding: .5rem 1.1rem; font-family: var(--font-display); font-size: .82rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: .35rem;
+  }
+  .add-cart-btn:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(56,189,248,.4); }
+  .product-rating { display: flex; align-items: center; gap: .35rem; margin-bottom: .75rem; }
+  .stars { color: #f59e0b; font-size: .85rem; }
+  .rating-count { font-size: .75rem; color: var(--slate-400); }
+
+  /* ─── FEATURES ───────────────────────────────────────────────── */
+  #features { padding: 6rem 0; background: linear-gradient(160deg, var(--sky-50), var(--white)); }
+  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .feature-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; border-radius: var(--radius);
+    background: var(--white); border: 1px solid var(--sky-100);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .feature-item:hover { box-shadow: var(--shadow-card); transform: translateX(4px); }
+  .feature-ico {
+    width: 48px; height: 48px; border-radius: .85rem;
+    background: linear-gradient(135deg, var(--sky-100), var(--blue-100));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .feature-text h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--slate-900); margin-bottom: .3rem; }
+  .feature-text p { font-size: .87rem; color: var(--slate-500); line-height: 1.55; }
+
+  .app-preview {
+    background: var(--white); border: 1px solid var(--sky-100);
+    border-radius: 2rem; padding: 2rem;
+    box-shadow: 0 20px 60px rgba(56,189,248,.15);
+    position: relative;
+  }
+  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .app-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--slate-900); }
+  .app-time { font-size: .78rem; color: var(--slate-400); }
+  .room-cards { display: flex; flex-direction: column; gap: .75rem; }
+  .room-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--sky-50); border-radius: 1rem; padding: .85rem 1rem;
+    border: 1px solid var(--sky-100);
+  }
+  .room-info { display: flex; align-items: center; gap: .75rem; }
+  .room-ico { font-size: 1.3rem; }
+  .room-name { font-family: var(--font-display); font-size: .88rem; font-weight: 600; color: var(--slate-800); }
+  .room-devices { font-size: .72rem; color: var(--slate-400); }
+  .room-status { font-size: .75rem; font-weight: 700; }
+  .room-status.on { color: #22c55e; }
+  .room-status.off { color: var(--slate-400); }
+
+  /* ─── ABOUT ─────────────────────────────────────────────────── */
+  #nosotros { padding: 6rem 0; background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-img-wrap {
+    position: relative; border-radius: 2rem; overflow: hidden;
+    background: linear-gradient(135deg, var(--sky-100), var(--blue-100));
+    height: 480px; display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual-icon { font-size: 9rem; opacity: .3; }
+  .about-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    background: var(--white); border-radius: 1rem;
+    padding: 1rem 1.25rem; box-shadow: var(--shadow-card);
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .about-badge-icon { font-size: 1.8rem; }
+  .about-badge-text strong { font-family: var(--font-display); font-size: .95rem; font-weight: 700; color: var(--slate-900); display: block; }
+  .about-badge-text span { font-size: .75rem; color: var(--slate-500); }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .value-chip {
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--sky-50); border: 1px solid var(--sky-100);
+    border-radius: .85rem; padding: .75rem 1rem;
+    font-family: var(--font-display); font-size: .85rem; font-weight: 600; color: var(--slate-700);
+  }
+
+  /* ─── BLOG ──────────────────────────────────────────────────── */
+  #blog { padding: 6rem 0; background: var(--slate-50); }
+  .blog-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.75rem; }
+  .blog-card {
+    background: var(--white); border: 1px solid var(--sky-100);
+    border-radius: var(--radius); overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+  .blog-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--sky-50), var(--blue-50));
+  }
+  .blog-body { padding: 1.5rem; }
+  .blog-cat { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sky-500); margin-bottom: .5rem; }
+  .blog-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; color: var(--slate-900); margin-bottom: .5rem; line-height: 1.35; }
+  .blog-excerpt { font-size: .85rem; color: var(--slate-500); line-height: 1.55; margin-bottom: 1rem; }
+  .blog-meta { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; color: var(--slate-400); }
+  .blog-read-more { color: var(--sky-500); font-weight: 600; font-size: .82rem; display: flex; align-items: center; gap: .25rem; }
+
+  /* ─── TESTIMONIALS ───────────────────────────────────────────── */
+  #testimonials { padding: 6rem 0; background: linear-gradient(135deg, var(--sky-400) 0%, var(--blue-700) 100%); }
+  .test-header { text-align: center; margin-bottom: 3rem; }
+  .test-header .section-tag { background: rgba(255,255,255,.2); color: #fff; }
+  .test-header .section-title { color: #fff; }
+  .test-header .section-sub { color: rgba(255,255,255,.8); margin: 0 auto; }
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .test-card {
+    background: rgba(255,255,255,.12); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: var(--radius); padding: 1.75rem;
+    transition: background .2s;
+  }
+  .test-card:hover { background: rgba(255,255,255,.18); }
+  .test-stars { color: #fbbf24; font-size: 1rem; margin-bottom: .85rem; }
+  .test-text { font-size: .95rem; color: rgba(255,255,255,.92); line-height: 1.65; margin-bottom: 1.25rem; }
+  .test-author { display: flex; align-items: center; gap: .75rem; }
+  .test-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .test-name { font-family: var(--font-display); font-weight: 700; color: #fff; font-size: .88rem; }
+  .test-role { font-size: .75rem; color: rgba(255,255,255,.65); }
+
+  /* ─── CONTACT ────────────────────────────────────────────────── */
+  #contacto { padding: 6rem 0; background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; }
+  .contact-info { }
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-card {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem; background: var(--sky-50);
+    border: 1px solid var(--sky-100); border-radius: var(--radius);
+  }
+  .contact-card-ico { font-size: 1.5rem; }
+  .contact-card-label { font-family: var(--font-display); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sky-500); margin-bottom: .2rem; }
+  .contact-card-value { font-size: .92rem; color: var(--slate-700); font-weight: 500; }
+
+  /* Form */
+  .contact-form-wrap {
+    background: var(--white); border: 1px solid var(--sky-100);
+    border-radius: 1.5rem; padding: 2.5rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .form-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--slate-900); margin-bottom: .4rem; }
+  .form-sub { font-size: .88rem; color: var(--slate-500); margin-bottom: 1.75rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+  .form-group label { font-family: var(--font-display); font-size: .82rem; font-weight: 600; color: var(--slate-700); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid var(--sky-200); border-radius: .85rem;
+    padding: .75rem 1rem; font-family: var(--font-body); font-size: .92rem;
+    color: var(--slate-800); background: var(--white);
+    transition: border-color .2s, box-shadow .2s; outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--sky-400);
+    box-shadow: 0 0 0 3px rgba(56,189,248,.15);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-success {
+    display: none; text-align: center; padding: 1.5rem;
+    background: #f0fdf4; border-radius: var(--radius); border: 1px solid #bbf7d0;
+    color: #15803d; font-family: var(--font-display); font-weight: 600;
+  }
+
+  /* ─── CART SIDEBAR ───────────────────────────────────────────── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,.4); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw);
+    background: var(--white); z-index: 201;
+    transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,.12);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--sky-100);
+  }
+  .cart-header-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--slate-900); }
+  .cart-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--sky-50); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; transition: background .2s;
+  }
+  .cart-close:hover { background: var(--sky-100); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 1.25rem 1.75rem; }
+  .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--slate-400); }
+  .cart-empty-icon { font-size: 3.5rem; margin-bottom: .75rem; }
+  .cart-item {
+    display: flex; gap: 1rem; padding: 1rem 0;
+    border-bottom: 1px solid var(--sky-50);
+  }
+  .cart-item-img {
+    width: 64px; height: 64px; border-radius: .75rem;
+    background: linear-gradient(135deg, var(--sky-50), var(--blue-50));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.75rem; flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: var(--font-display); font-size: .9rem; font-weight: 600; color: var(--slate-900); margin-bottom: .2rem; }
+  .cart-item-price { font-size: .85rem; color: var(--sky-500); font-weight: 600; }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: .5rem; margin-top: .5rem;
+  }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--sky-50); border: 1px solid var(--sky-200);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1rem; line-height: 1; transition: background .2s;
+  }
+  .qty-btn:hover { background: var(--sky-100); }
+  .qty-val { font-family: var(--font-display); font-weight: 600; font-size: .9rem; color: var(--slate-800); min-width: 20px; text-align: center; }
+  .cart-remove { font-size: .75rem; color: var(--slate-400); cursor: pointer; margin-left: auto; }
+  .cart-remove:hover { color: #ef4444; }
+  .cart-footer { padding: 1.5rem 1.75rem; border-top: 1px solid var(--sky-100); }
+  .cart-totals { margin-bottom: 1.25rem; }
+  .cart-total-row { display: flex; justify-content: space-between; font-size: .9rem; color: var(--slate-600); margin-bottom: .4rem; }
+  .cart-total-row.grand { font-family: var(--font-display); font-weight: 700; color: var(--slate-900); font-size: 1.05rem; border-top: 1px solid var(--sky-100); padding-top: .75rem; margin-top: .5rem; }
+
+  /* Payment modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,.5);
+    z-index: 300; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+    padding: 1rem;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--white); border-radius: 2rem;
+    padding: 2.5rem; width: 100%; max-width: 480px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.2);
+    transform: scale(.95); transition: transform .3s;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--slate-900); margin-bottom: 1.5rem; text-align: center; }
+  .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1.5rem; }
+  .pay-method {
+    border: 2px solid var(--sky-200); border-radius: 1rem;
+    padding: 1rem; text-align: center; cursor: pointer; transition: all .2s;
+    font-family: var(--font-display); font-weight: 600; font-size: .85rem; color: var(--slate-700);
+  }
+  .pay-method:hover, .pay-method.selected { border-color: var(--sky-400); background: var(--sky-50); color: var(--sky-600); }
+  .pay-method-icon { font-size: 1.5rem; display: block; margin-bottom: .35rem; }
+  .checkout-summary {
+    background: var(--sky-50); border-radius: 1rem; padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .checkout-row { display: flex; justify-content: space-between; font-size: .9rem; color: var(--slate-600); margin-bottom: .35rem; }
+  .checkout-row.total { font-weight: 700; color: var(--slate-900); border-top: 1px solid var(--sky-200); padding-top: .5rem; margin-top: .35rem; }
+
+  /* ─── FOOTER ─────────────────────────────────────────────────── */
+  footer {
+    background: var(--slate-900); color: rgba(255,255,255,.7);
+    padding: 4rem 0 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; }
+  .footer-brand .logo { color: #fff; margin-bottom: 1rem; font-size: 1.2rem; }
+  .footer-desc { font-size: .88rem; line-height: 1.65; max-width: 260px; }
+  .footer-social { display: flex; gap: .75rem; margin-top: 1.25rem; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer; transition: background .2s;
+  }
+  .social-btn:hover { background: var(--sky-400); border-color: var(--sky-400); }
+  .footer-col h4 { font-family: var(--font-display); font-size: .88rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem; }
+  .footer-col li { margin-bottom: .65rem; }
+  .footer-col a { font-size: .87rem; color: rgba(255,255,255,.6); transition: color .2s; }
+  .footer-col a:hover { color: var(--sky-400); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    font-size: .82rem; color: rgba(255,255,255,.4);
+  }
+  .footer-bottom-links { display: flex; gap: 1.25rem; }
+  .footer-bottom-links a { color: rgba(255,255,255,.4); transition: color .2s; }
+  .footer-bottom-links a:hover { color: var(--sky-400); }
+
+  /* ─── BACK TO TOP ────────────────────────────────────────────── */
+  .back-top {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sky-400), var(--blue-600));
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.15rem;
+    box-shadow: 0 4px 18px rgba(56,189,248,.4);
+    opacity: 0; transition: opacity .3s, transform .2s;
+    pointer-events: none;
+  }
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-3px); }
+
+  /* ─── NOTIFICATION TOAST ─────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--slate-900); color: #fff;
+    font-family: var(--font-display); font-size: .88rem; font-weight: 600;
+    padding: .75rem 1.5rem; border-radius: 99px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.2);
+    z-index: 500; transition: transform .35s cubic-bezier(.4,0,.2,1);
+    display: flex; align-items: center; gap: .5rem;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-grid, .features-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-visual { order: -1; }
+    .hero-device-card { max-width: 100%; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.25rem; }
+    .benefits-list { gap: 1.25rem; }
+    .about-values { grid-template-columns: 1fr; }
+    .payment-methods { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile nav */
+  .mobile-nav {
+    position: fixed; inset: 0; z-index: 99;
+    background: var(--white);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    transform: translateX(-100%); transition: transform .35s;
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--slate-800); }
+  .mobile-nav-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    font-size: 1.5rem; cursor: pointer; background: none; border: none; color: var(--slate-600);
+  }
+</style>
+</head>
+<body>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  MOBILE NAV                            ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+  <a href="#home" onclick="toggleMobileNav()">Inicio</a>
+  <a href="#productos" onclick="toggleMobileNav()">Productos</a>
+  <a href="#features" onclick="toggleMobileNav()">Beneficios</a>
+  <a href="#nosotros" onclick="toggleMobileNav()">Nosotros</a>
+  <a href="#blog" onclick="toggleMobileNav()">Blog</a>
+  <a href="#contacto" onclick="toggleMobileNav()">Contacto</a>
+</div>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  NAVBAR                                ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<nav id="mainNav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-dot"></span> FJN HomeTech
+    </a>
+    <div class="nav-links">
+      <a href="#productos">Productos</a>
+      <a href="#features">Beneficios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#blog">Blog</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Carrito
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#contacto" class="btn-primary" style="padding:.5rem 1.25rem;font-size:.85rem;">Cotizar</a>
+      <button class="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  HERO                                  ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="home">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="container hero-grid">
+    <!-- Left -->
+    <div>
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Domótica para Colombia 🇨🇴
+      </div>
+      <h1 class="hero-title">Tu hogar, más<br><span>inteligente</span><br>que nunca</h1>
+      <p class="hero-desc">
+        Automatiza puertas, luces e interruptores con tecnología de punta. FJN HomeTech, la rama domótica de Aceros y Templados Falquin, te ofrece los mejores dispositivos inteligentes con soporte 24/7 desde Riohacha, La Guajira.
+      </p>
+      <div class="hero-ctas">
+        <a href="#productos" class="btn-primary">Ver productos →</a>
+        <a href="#contacto" class="btn-outline">Solicitar demo</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">+500</div>
+          <div class="hero-stat-label">Hogares conectados</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4.9★</div>
+          <div class="hero-stat-label">Calificación promedio</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">Desde 2016</div>
+          <div class="hero-stat-label">Años de experiencia</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right: App Preview Card -->
+    <div class="hero-visual">
+      <div class="hero-device-card">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--slate-900);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;">
+          <span>🏠 Mi Hogar</span>
+          <span style="font-size:.75rem;color:var(--slate-400);">En línea</span>
+        </div>
+        <div class="device-grid">
+          <div class="device-tile active" onclick="this.classList.toggle('active')">
+            <div class="device-icon">🔒</div>
+            <div class="device-tile-title">Cerradura</div>
+            <div class="device-tile-label">Entrada principal</div>
+          </div>
+          <div class="device-tile" onclick="this.classList.toggle('active')">
+            <div class="device-icon">💡</div>
+            <div class="device-tile-title">Interruptor</div>
+            <div class="device-tile-label">Sala · OFF</div>
+          </div>
+          <div class="device-tile" onclick="this.classList.toggle('active')">
+            <div class="device-icon">🌡️</div>
+            <div class="device-tile-title">Temperatura</div>
+            <div class="device-tile-label">22°C · Normal</div>
+          </div>
+          <div class="device-tile active" onclick="this.classList.toggle('active')">
+            <div class="device-icon">🔌</div>
+            <div class="device-tile-title">Switch</div>
+            <div class="device-tile-label">Cuarto · ON</div>
+          </div>
+        </div>
+        <div class="device-status-bar">
+          <div><span class="status-dot"></span><span class="status-text">Todos los sistemas activos</span></div>
+          <div class="toggle-switch on" onclick="this.classList.toggle('off');this.classList.toggle('on')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Bar -->
+<div class="benefits-bar">
+  <div class="container">
+    <ul class="benefits-list">
+      <li class="benefit-item"><span class="benefit-icon">🚚</span> Envío gratis +$200K</li>
+      <li class="benefit-item"><span class="benefit-icon">🛡️</span> Garantía 12 meses</li>
+      <li class="benefit-item"><span class="benefit-icon">📱</span> App Android & iOS</li>
+      <li class="benefit-item"><span class="benefit-icon">⚡</span> Compatibilidad Alexa & Google</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  PRODUCTS                              ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="productos">
+  <div class="container">
+    <div class="products-header">
+      <span class="section-tag">Catálogo</span>
+      <h2 class="section-title">Nuestros productos inteligentes</h2>
+      <p class="section-sub">Dispositivos certificados, fáciles de instalar y compatibles con los principales asistentes de voz.</p>
+    </div>
+
+    <div class="cat-filters">
+      <button class="cat-btn active" onclick="filterProducts('all', this)">Todos</button>
+      <button class="cat-btn" onclick="filterProducts('cerradura', this)">Cerraduras</button>
+      <button class="cat-btn" onclick="filterProducts('interruptor', this)">Interruptores</button>
+      <button class="cat-btn" onclick="filterProducts('switch', this)">Switches</button>
+      <button class="cat-btn" onclick="filterProducts('sensor', this)">Sensores</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <div class="product-card" data-cat="cerradura">
+        <div class="product-img-wrap">
+          <span>🔒</span>
+          <div class="product-badges"><span class="badge new">Nuevo</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Cerradura</div>
+          <div class="product-name">SmartLock Pro X1</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(48 reseñas)</span></div>
+          <div class="product-desc">Cerradura biométrica con huella, PIN y app. Registra hasta 100 huellas. Batería 12 meses. Compatible con Alexa y Google Home.</div>
+          <div class="product-footer">
+            <div class="product-price">$389.000 <span>COP</span></div>
+            <button class="add-cart-btn" onclick="addToCart('SmartLock Pro X1', 389000, '🔒')">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="cerradura">
+        <div class="product-img-wrap" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);">
+          <span>🚪</span>
+          <div class="product-badges"><span class="badge hot">🔥 Más vendido</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Cerradura</div>
+          <div class="product-name">DoorGuard WiFi 200</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(112 reseñas)</span></div>
+          <div class="product-desc">Cerradura WiFi con control remoto desde cualquier lugar. Historial de accesos, notificaciones en tiempo real y modo vacaciones.</div>
+          <div class="product-footer">
+            <div class="product-price">$295.000 <span>COP</span></div>
+            <button class="add-cart-btn" onclick="addToCart('DoorGuard WiFi 200', 295000, '🚪')">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="interruptor">
+        <div class="product-img-wrap" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+          <span>💡</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Interruptor</div>
+          <div class="product-name">LightSwitch Touch S3</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(67 reseñas)</span></div>
+          <div class="product-desc">Interruptor táctil con pantalla LED. Control por voz, programación horaria y atenuación de luz. Instalación sin neutro requerida.</div>
+          <div class="product-footer">
+            <div class="product-price">$145.000 <span>COP</span></div>
+            <button class="add-cart-btn" onclick="addToCart('LightSwitch Touch S3', 145000, '💡')">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="interruptor">
+        <div class="product-img-wrap" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);">
+          <span>🎛️</span>
+          <div class="product-badges"><span class="badge new">Nuevo</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Interruptor</div>
+          <div class="product-name">Dimmer Smart Pro</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(29 reseñas)</span></div>
+          <div class="product-desc">Dimmer inteligente compatible con LEDs y halógenos. Control de intensidad al 1%. Escenas personalizables y sincronización con amanecer/ocaso.</div>
+          <div class="product-footer">
+            <div class="product-price">$175.000 <span>COP</span></div>
+            <button class="add-cart-btn" onclick="addToCart('Dimmer Smart Pro', 175000, '🎛️')">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="switch">
+        <div class="product-img-wrap" style="background:linear-gradient(135deg,#eff6ff,#bfdbfe);">
+          <span>🔌</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Switch</div>
+          <div class="product-name">PowerSwitch 16A</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(54 reseñas)</span></div>
+          <div class="product-desc">Switch inteligente de 16A para cargas pesadas. Monitor de consumo eléctrico en tiempo real. Protección contra sobrecargas y cortos circuitos.</div>
+          <div class="product-footer">
+            <div class="product-price">$128.000 <span>COP</span></div>
+            <button class="add-cart-btn" onclick="addToCart('PowerSwitch 16A', 128000, '🔌')">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="sensor">
+        <div class="product-img-wrap" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);">
+          <span>🌡️</span>
+          <div class="product-badges"><span class="badge hot">Popular</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Sensor</div>
+          <div class="product-name">TempSense 360</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(88 reseñas)</span></div>
+          <div class="product-desc">Sensor de temperatura y humedad con pantalla E-Ink. Precisión ±0.2°C. Alertas configurables y registro histórico de 30 días. Batería 2 años.</div>
+          <div class="product-footer">
+            <div class="product-price">$98.000 <span>COP</span></div>
+            <button class="add-cart-btn" onclick="addToCart('TempSense 360', 98000, '🌡️')">+ Carrito</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  FEATURES / BENEFITS                   ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="features">
+  <div class="container">
+    <div class="features-grid">
+      <div>
+        <span class="section-tag">Por qué elegirnos</span>
+        <h2 class="section-title">Tecnología que simplifica tu vida</h2>
+        <p class="section-sub" style="margin-bottom:2rem;">Todos nuestros dispositivos se integran en un solo ecosistema controlado desde tu smartphone.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-ico">📱</div>
+            <div class="feature-text">
+              <h4>Control desde cualquier lugar</h4>
+              <p>Gestiona todos tus dispositivos en tiempo real desde la app FJN Home, disponible para Android e iOS.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-ico">🔐</div>
+            <div class="feature-text">
+              <h4>Seguridad de nivel bancario</h4>
+              <p>Cifrado AES-256 extremo a extremo. Tus datos y accesos siempre protegidos con autenticación de dos factores.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-ico">⚡</div>
+            <div class="feature-text">
+              <h4>Ahorra hasta 30% en energía</h4>
+              <p>Automatizaciones inteligentes que apagan dispositivos cuando no los necesitas, reduciendo tu factura eléctrica.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-ico">🤝</div>
+            <div class="feature-text">
+              <h4>Soporte técnico especializado</h4>
+              <p>Nuestro equipo resuelve tus dudas y te acompaña en la configuración. Soporte 24/7 por WhatsApp, chat y teléfono.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- App Mock -->
+      <div class="app-preview">
+        <div class="app-header">
+          <span class="app-title">🏠 FJN Home App</span>
+          <span class="app-time">10:45 AM</span>
+        </div>
+        <div class="room-cards">
+          <div class="room-card">
+            <div class="room-info">
+              <span class="room-ico">🛋️</span>
+              <div><div class="room-name">Sala</div><div class="room-devices">3 dispositivos</div></div>
+            </div>
+            <span class="room-status on">● Activo</span>
+          </div>
+          <div class="room-card">
+            <div class="room-info">
+              <span class="room-ico">🍳</span>
+              <div><div class="room-name">Cocina</div><div class="room-devices">2 dispositivos</div></div>
+            </div>
+            <span class="room-status off">○ Inactivo</span>
+          </div>
+          <div class="room-card">
+            <div class="room-info">
+              <span class="room-ico">🛏️</span>
+              <div><div class="room-name">Habitación</div><div class="room-devices">4 dispositivos</div></div>
+            </div>
+            <span class="room-status on">● Activo</span>
+          </div>
+          <div class="room-card">
+            <div class="room-info">
+              <span class="room-ico">🚪</span>
+              <div><div class="room-name">Entrada</div><div class="room-devices">Cerradura smart</div></div>
+            </div>
+            <span class="room-status on">🔒 Bloqueada</span>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;background:linear-gradient(135deg,var(--sky-400),var(--blue-600));border-radius:.85rem;padding:1rem 1.25rem;color:#fff;">
+          <div style="font-family:var(--font-display);font-size:.82rem;font-weight:600;margin-bottom:.35rem;">🌡️ Temperatura del hogar</div>
+          <div style="font-size:1.8rem;font-weight:700;font-family:var(--font-display);">22.4°C</div>
+          <div style="font-size:.75rem;opacity:.8;">Humedad: 58% · Confort óptimo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  ABOUT                                 ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <span class="about-visual-icon">🏠</span>
+        <div class="about-badge">
+          <span class="about-badge-icon">🏆</span>
+          <div class="about-badge-text">
+            <strong>Empresa desde 2016</strong>
+            <span>Riohacha, La Guajira</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag">Sobre Nosotros</span>
+        <h2 class="section-title">De trabajar el acero<br>a conectar el futuro</h2>
+        <p class="section-sub" style="margin-bottom:1.25rem;">FJN HomeTech nació en Riohacha, La Guajira, como parte de <strong>Aceros y Templados Falquin</strong>, empresa con raíces desde <strong>2016</strong> dedicada a acabados en acero, aluminio y vidrio. Con los años, vimos que el mundo avanzaba hacia la automatización y entendimos que la domótica no era el futuro… era el presente.</p>
+        <p style="font-size:.95rem;color:var(--slate-600);line-height:1.7;margin-bottom:1.75rem;">Así abrimos nuestras ramas a la tecnología inteligente del hogar: con la misma precisión y exigencia que aplicamos al metal, llevamos dispositivos domóticos de última generación a los hogares y empresas de La Guajira y todo Colombia. Somos la unión entre la solidez del acero y la inteligencia del siglo XXI.</p>
+        <div class="about-values">
+          <div class="value-chip">🎯 Innovación</div>
+          <div class="value-chip">🛡️ Confianza</div>
+          <div class="value-chip">⚡ Eficiencia</div>
+          <div class="value-chip">🤝 Servicio</div>
+          <div class="value-chip">🌱 Sostenibilidad</div>
+          <div class="value-chip">📍 Local primero</div>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="#contacto" class="btn-primary">Contáctanos →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  TESTIMONIALS                          ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="test-header">
+      <span class="section-tag">Testimonios</span>
+      <h2 class="section-title" style="color:#fff;">Lo que dicen nuestros clientes</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.8);margin:0 auto;">Más de 500 hogares ya viven la experiencia FJN HomeTech.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Instalé la cerradura SmartLock y no puedo creer lo cómodo que es. Abrir la puerta con el dedo o desde el celular cuando llegan visitas es increíble. La instalación fue rapidísima."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩</div>
+          <div><div class="test-name">Carolina Montoya</div><div class="test-role">Medellín · Cerradura Pro X1</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"El sensor de temperatura fue clave para mi oficina. Las alertas automáticas me avisaron cuando el AC falló y evité daños en los equipos. Excelente producto y soporte."</p>
+        <div class="test-author">
+          <div class="test-avatar">👨</div>
+          <div><div class="test-name">Andrés Vargas</div><div class="test-role">Bogotá · TempSense 360</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Automaticé todas las luces de la casa con los interruptores FJN. Ahorro en electricidad desde el primer mes y controlar todo desde el celular es algo que ya no puedo imaginar sin."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩‍💼</div>
+          <div><div class="test-name">Valentina Ríos</div><div class="test-role">Cali · LightSwitch S3</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  BLOG                                  ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="blog">
+  <div class="container">
+    <div class="blog-header">
+      <div>
+        <span class="section-tag">Blog & Recursos</span>
+        <h2 class="section-title">Aprende sobre domótica</h2>
+      </div>
+      <a href="#blog" class="btn-outline">Ver todos →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img">🔒</div>
+        <div class="blog-body">
+          <div class="blog-cat">Seguridad</div>
+          <div class="blog-title">5 razones para instalar una cerradura inteligente en 2025</div>
+          <div class="blog-excerpt">Descubre por qué miles de familias colombianas están migrando a cerraduras digitales y cómo mejorar la seguridad de tu hogar.</div>
+          <div class="blog-meta">
+            <span>May 2025 · 5 min</span>
+            <a href="#" class="blog-read-more">Leer más →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img">⚡</div>
+        <div class="blog-body">
+          <div class="blog-cat">Ahorro Energético</div>
+          <div class="blog-title">Cómo reducir hasta 30% tu factura de energía con domótica</div>
+          <div class="blog-excerpt">Guía práctica para automatizar luces, climatización y electrodomésticos y empezar a ahorrar desde el primer mes.</div>
+          <div class="blog-meta">
+            <span>Abr 2025 · 7 min</span>
+            <a href="#" class="blog-read-more">Leer más →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img">📱</div>
+        <div class="blog-body">
+          <div class="blog-cat">Tutoriales</div>
+          <div class="blog-title">Conecta tu hogar a Alexa y Google Home paso a paso</div>
+          <div class="blog-excerpt">Tutorial completo para integrar tus dispositivos FJN HomeTech con los principales asistentes de voz del mercado.</div>
+          <div class="blog-meta">
+            <span>Mar 2025 · 6 min</span>
+            <a href="#" class="blog-read-more">Leer más →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  CONTACT                               ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div>
+        <span class="section-tag">Contacto</span>
+        <h2 class="section-title">¿Listo para automatizar<br>tu hogar?</h2>
+        <p class="section-sub">Nuestro equipo está listo para asesorarte. Cuéntanos tu proyecto y te enviamos una cotización sin costo.</p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-card-ico">📍</span>
+            <div>
+              <div class="contact-card-label">Dirección</div>
+              <div class="contact-card-value">Riohacha, La Guajira, Colombia</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-ico">📞</span>
+            <div>
+              <div class="contact-card-label">WhatsApp</div>
+              <div class="contact-card-value">+57 300 000 0000</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-ico">✉️</span>
+            <div>
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-value">hola@fjnhometech.co</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-ico">🕐</span>
+            <div>
+              <div class="contact-card-label">Horario</div>
+              <div class="contact-card-value">Lun–Sáb · 8 AM – 6 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap">
+        <div class="form-title">Envíanos un mensaje</div>
+        <div class="form-sub">Te respondemos en menos de 2 horas en horario hábil.</div>
+        <div id="formSuccess" class="form-success">
+          ✅ ¡Mensaje enviado! Nos pondremos en contacto contigo pronto.
+        </div>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre *</label>
+              <input type="text" id="cName" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label>Apellido *</label>
+              <input type="text" id="cLast" placeholder="Tu apellido" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="cEmail" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" id="cPhone" placeholder="+57 300 000 0000">
+          </div>
+          <div class="form-group">
+            <label>Tipo de consulta</label>
+            <select id="cType">
+              <option value="">Selecciona una opción</option>
+              <option>Cotización de productos</option>
+              <option>Instalación técnica</option>
+              <option>Soporte post-venta</option>
+              <option>Alianza comercial</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje *</label>
+            <textarea id="cMsg" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+          </div>
+          <button type="button" class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm()">
+            Enviar mensaje →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  FOOTER                                ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-dot"></span> FJN HomeTech</div>
+        <p class="footer-desc">Rama tecnológica de Aceros y Templados Falquin. Desde 2016 en Riohacha, La Guajira, llevando domótica inteligente a hogares y empresas de Colombia.</p>
+        <div class="footer-social">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">💬</div>
+          <div class="social-btn">▶️</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="#productos">Cerraduras inteligentes</a></li>
+          <li><a href="#productos">Interruptores touch</a></li>
+          <li><a href="#productos">Switches WiFi</a></li>
+          <li><a href="#productos">Sensores de temperatura</a></li>
+          <li><a href="#productos">Kits de inicio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#">Aceros y Templados Falquin</a></li>
+          <li><a href="#">Distribuidores</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="#">Centro de ayuda</a></li>
+          <li><a href="#">Garantías</a></li>
+          <li><a href="#">Política de envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 FJN HomeTech SAS · Riohacha, La Guajira · NIT 9009540711</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  CART SIDEBAR                          ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <span class="cart-header-title">🛒 Carrito de Compras</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍️</div>
+      <p>Tu carrito está vacío.<br>¡Agrega productos para empezar!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-totals" id="cartTotals"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="openCheckout()">Ir al pago →</button>
+    <button class="btn-outline" style="width:100%;justify-content:center;margin-top:.75rem;" onclick="closeCart()">Seguir comprando</button>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  CHECKOUT MODAL                        ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-title">💳 Selecciona tu método de pago</div>
+    <div class="payment-methods">
+      <div class="pay-method selected" onclick="selectPayMethod(this)">
+        <span class="pay-method-icon">🏦</span> Wompi
+      </div>
+      <div class="pay-method" onclick="selectPayMethod(this)">
+        <span class="pay-method-icon">💙</span> Mercado Pago
+      </div>
+      <div class="pay-method" onclick="selectPayMethod(this)">
+        <span class="pay-method-icon">💳</span> Tarjeta
+      </div>
+      <div class="pay-method" onclick="selectPayMethod(this)">
+        <span class="pay-method-icon">📲</span> Nequi / Daviplata
+      </div>
+    </div>
+    <div class="checkout-summary" id="checkoutSummary"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;" onclick="processPayment()">Confirmar y pagar →</button>
+    <button onclick="closeCheckout()" style="width:100%;background:none;border:none;color:var(--slate-500);font-family:var(--font-display);font-size:.88rem;cursor:pointer;margin-top:.75rem;">Cancelar</button>
+  </div>
+</div>
+
+<!-- ╔════════════════════════════════════════╗ -->
+<!-- ║  JAVASCRIPT                            ║ -->
+<!-- ╚════════════════════════════════════════╝ -->
+<script>
+// ── Cart State ──────────────────────────────────────────────────
+let cart = JSON.parse(localStorage.getItem('fjn_cart') || '[]');
+let selectedPayMethod = 'Wompi';
+
+function saveCart() { localStorage.setItem('fjn_cart', JSON.stringify(cart)); }
+
+function addToCart(name, price, icon) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) { existing.qty++; }
+  else { cart.push({ name, price, icon, qty: 1 }); }
+  saveCart();
+  updateCartUI();
+  openCart();
+  showToast(`✅ ${name} agregado al carrito`);
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  saveCart(); updateCartUI();
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+  saveCart(); updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  const itemsEl = document.getElementById('cartItems');
+  const totalsEl = document.getElementById('cartTotals');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><p>Tu carrito está vacío.<br>¡Agrega productos!</p></div>`;
+    totalsEl.innerHTML = '';
+    return;
+  }
+
+  itemsEl.innerHTML = cart.map((item, idx) => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${fmtCOP(item.price)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+          <span class="cart-remove" onclick="removeFromCart(${idx})">🗑️ Eliminar</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const ship = sub >= 200000 ? 0 : 15000;
+  const total = sub + ship;
+
+  totalsEl.innerHTML = `
+    <div class="cart-total-row"><span>Subtotal</span><span>${fmtCOP(sub)}</span></div>
+    <div class="cart-total-row"><span>Envío</span><span>${ship === 0 ? '✅ Gratis' : fmtCOP(ship)}</span></div>
+    <div class="cart-total-row grand"><span>Total</span><span>${fmtCOP(total)}</span></div>
+  `;
+}
+
+function fmtCOP(n) {
+  return '$' + n.toLocaleString('es-CO') + ' COP';
+}
+
+// ── Cart open/close ─────────────────────────────────────────────
+function openCart() {
+  updateCartUI();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Checkout ────────────────────────────────────────────────────
+function openCheckout() {
+  if (cart.length === 0) { showToast('⚠️ Tu carrito está vacío'); return; }
+  closeCart();
+  const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const ship = sub >= 200000 ? 0 : 15000;
+  const total = sub + ship;
+  document.getElementById('checkoutSummary').innerHTML = `
+    <div class="checkout-row"><span>Productos (${cart.reduce((s,i)=>s+i.qty,0)})</span><span>${fmtCOP(sub)}</span></div>
+    <div class="checkout-row"><span>Envío</span><span>${ship===0?'Gratis':fmtCOP(ship)}</span></div>
+    <div class="checkout-row total"><span>Total a pagar</span><span>${fmtCOP(total)}</span></div>
+  `;
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayMethod = el.textContent.trim();
+}
+
+function processPayment() {
+  // ── Wompi integration point ──────────────────────────────────
+  // En producción: llamar a tu backend → POST /api/create-payment
+  // El backend crea la transacción en Wompi y retorna la URL de pago
+  // window.location.href = data.payment_url;
+  closeCheckout();
+  cart = []; saveCart(); updateCartUI();
+  showToast(`✅ Redirigiendo a ${selectedPayMethod}...`);
+  setTimeout(() => showToast('🎉 ¡Pago procesado con éxito! Revisa tu email.'), 2200);
+}
+
+// ── Product filter ───────────────────────────────────────────────
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ── Contact form ─────────────────────────────────────────────────
+function submitForm() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  if (!name || !email || !msg) { showToast('⚠️ Por favor completa los campos obligatorios'); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+  showToast('✅ ¡Mensaje enviado con éxito!');
+}
+
+// ── Toast ─────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── Nav scroll ───────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── Mobile nav ───────────────────────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+updateCartUI();
+</script>
+</body>
+</html>
